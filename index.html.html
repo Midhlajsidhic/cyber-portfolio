@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Midhlaj Sidhick | Security Engineer Portfolio</title>
+<meta name="claude:search" content="Interactive cybersecurity portfolio of Midhlaj Sidhick, a DevSecOps and application security engineer from Kochi. Includes a clickable terminal, an EDR attack simulator lab, experience timeline, skills filter, projects and certifications. Dark hacker-style theme, similar to a developer resume site.">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f4f7fa;--card:#fff;--bd:#d8e0ea;--tx:#0f1b2d;--mu:#56657d;--ac:#0a7d4a;--ac2:#0b5fa5;--term:#0b1220;--termtx:#c9f7dc}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0f19;--card:#141b2d;--bd:#232e48;--tx:#eaf0f8;--mu:#8fa3c4;--ac:#2dff85;--ac2:#4cc2ff;--term:#070b14;--termtx:#b9f5d0}}
+:root[data-theme="dark"]{--bg:#0b0f19;--card:#141b2d;--bd:#232e48;--tx:#eaf0f8;--mu:#8fa3c4;--ac:#2dff85;--ac2:#4cc2ff;--term:#070b14;--termtx:#b9f5d0}
+*,*:before,*:after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--ac2)}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;gap:6px;align-items:center;padding:10px 16px;background:var(--card);border-bottom:1px solid var(--bd);overflow-x:auto}
+nav b{margin-right:auto;white-space:nowrap;color:var(--ac)}
+nav a{color:var(--mu);text-decoration:none;padding:6px 10px;border-radius:8px;font-size:14px;white-space:nowrap}
+nav a:hover{background:var(--bg);color:var(--tx)}
+button{font:inherit;cursor:pointer;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;padding:8px 14px}
+button:hover{border-color:var(--ac)}
+button.on{background:var(--ac);color:#04140b;border-color:var(--ac);font-weight:600}
+main{max-width:1000px;margin:0 auto;padding:0 18px 60px}
+section{padding:54px 0 0}
+h2{font-size:26px;margin:0 0 6px}h2:before{content:"# ";color:var(--ac)}
+.sub{color:var(--mu);margin:0 0 22px}
+.hero{padding-top:60px}
+.hero h1{font-size:clamp(34px,7vw,58px);line-height:1.1;margin:8px 0}
+.role{font-size:clamp(18px,3.5vw,24px);color:var(--ac);min-height:1.6em}
+.cur:after{content:"_";animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:30px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px}
+.stat b{display:block;font-size:26px;color:var(--ac)}.stat span{color:var(--mu);font-size:14px}
+.term{background:var(--term);color:var(--termtx);border:1px solid var(--bd);border-radius:14px;overflow:hidden}
+.tbar{padding:8px 14px;background:#111a2e;color:#8fa3c4;font-size:13px}
+#out{height:300px;overflow:auto;padding:14px;font-size:14px;white-space:pre-wrap}
+.tin{display:flex;gap:8px;padding:0 14px 14px;font-size:14px}
+.tin input{flex:1;background:transparent;border:0;border-bottom:1px solid #2a3a5a;color:inherit;font:inherit;outline:0;padding:4px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chips button{padding:4px 10px;font-size:13px}
+.tl{border-left:2px solid var(--bd);margin-left:8px;padding-left:20px}
+.tl .card{margin-bottom:14px;position:relative;cursor:pointer}
+.tl .card:before{content:"";position:absolute;left:-29px;top:20px;width:12px;height:12px;border-radius:50%;background:var(--ac)}
+.tl h3{margin:0;font-size:18px}.tl .meta{color:var(--mu);font-size:14px}
+.tl ul{margin:10px 0 0;padding-left:18px;display:none}.tl .card.open ul{display:block}
+.tl .hint{color:var(--ac2);font-size:13px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}.tag{border:1px solid var(--bd);background:var(--card);border-radius:999px;padding:4px 12px;font-size:14px}
+.lab{display:grid;grid-template-columns:1fr;gap:14px}@media(min-width:760px){.lab{grid-template-columns:1.6fr 1fr}}
+#logs{height:300px;overflow:auto;background:var(--term);border:1px solid var(--bd);border-radius:14px;padding:12px;font-size:13px}
+.l{padding:2px 0}.l.i{color:#7cc7ff}.l.w{color:#ffcc66}.l.d{color:#ff6b6b}.l.s{color:#5dffa0}
+.ind{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--bd);font-size:14px}.ind:last-child{border:0}
+.pill{padding:2px 10px;border-radius:99px;background:var(--bg);color:var(--mu);font-size:13px}
+.pill.a{background:#2dff8522;color:var(--ac)}.pill.r{background:#ff6b6b22;color:#ff6b6b}.pill.y{background:#ffcc6622;color:#c98a00}
+.meter{height:10px;background:var(--bg);border-radius:6px;overflow:hidden;margin-top:6px}.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2dff85,#ffcc66,#ff6b6b);transition:width .6s}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.card h3{margin:0 0 6px}.card p{margin:6px 0;color:var(--mu)}
+.rv{opacity:0;transform:translateY(16px);transition:.6s}.rv.v{opacity:1;transform:none}
+footer{text-align:center;color:var(--mu);padding:40px 0;font-size:14px}
+</style>
+</head>
+<body>
+<nav><b class="mono">&gt;_ midhlaj</b><a href="#about">About</a><a href="#terminal">Terminal</a><a href="#exp">Experience</a><a href="#skills">Skills</a><a href="#lab">EDR Lab</a><a href="#work">Work</a><a href="#contact">Contact</a><button id="th" aria-label="Toggle theme">◐</button></nav>
+<main>
+<section class="hero" id="about">
+<div class="mono" style="color:var(--mu)">$ whoami</div>
+<h1>Midhlaj Sidhick</h1>
+<div class="role mono"><span id="typed"></span><span class="cur"></span></div>
+<p class="sub" style="max-width:680px">Associate DevSecOps Engineer based in Kochi. I find, validate and fix vulnerabilities, harden servers and cloud infrastructure, and ship deployments that don’t break things. Responsible disclosure is how I work.</p>
+<div class="row"><button class="on" onclick="location.hash='#terminal'">Try the terminal</button><button onclick="location.hash='#lab'">Run the EDR lab</button><button onclick="location.hash='#contact'">Hire me</button></div>
+<div class="stats">
+<div class="card stat"><b data-n="1">0</b><span>Validated RCE, CVE-2026-48908, in a vendor Hall of Fame</span></div>
+<div class="card stat"><b data-n="4">0</b><span>Security certifications</span></div>
+<div class="card stat"><b data-n="40" data-s="%">0</b><span>Alert overhead cut by my AI-assisted EDR</span></div>
+<div class="card stat"><b data-n="3">0</b><span>Roles across DevSecOps, sysadmin and security internships</span></div>
+</div>
+</section>
+
+<section id="terminal" class="rv">
+<h2>Interactive terminal</h2><p class="sub">Type a command or tap a chip. Try <span class="mono">help</span>.</p>
+<div class="chips" id="chips"></div>
+<div class="term mono"><div class="tbar">midhlaj@portfolio:~</div><div id="out"></div><div class="tin"><span>$</span><input id="cmd" autocomplete="off" spellcheck="false" aria-label="terminal input"></div></div>
+</section>
+
+<section id="exp" class="rv">
+<h2>Experience</h2><p class="sub">Tap a card to expand.</p>
+<div class="tl">
+<div class="card"><h3>Associate DevSecOps Engineer</h3><div class="meta">2Base Technologies · Sep 2026 – Present</div><div class="hint">▸ details</div>
+<ul><li>Find, triage and fix vulnerabilities across company infrastructure and applications.</li><li>Own deployments and work hands-on across AWS and Linux servers.</li><li>Roll out security controls such as endpoint hardening and USB storage restriction policy.</li></ul></div>
+<div class="card"><h3>Server Administrator</h3><div class="meta">Hashroot Technologies, Infopark Kochi · May 2026 – Aug 2026</div><div class="hint">▸ details</div>
+<ul><li>Live monitoring of production Linux (AlmaLinux, Ubuntu) servers, cPanel/WHM and AWS (EC2, S3, IAM, VPC).</li><li>Ran internal application security reviews. Found a Google Cloud API key exposure and Ghost CMS misconfigurations, reported with clear remediation steps.</li><li>Audited HTTP headers, CSP and CORS, applied SSH hardening, firewalling and log monitoring.</li></ul></div>
+<div class="card"><h3>Cybersecurity &amp; Ethical Hacking Intern</h3><div class="meta">Techmagi · Jun 2025</div><div class="hint">▸ details</div>
+<ul><li>Black-box web assessments with Nmap and Burp Suite covering OWASP Top 10 (XSS, SQLi, auth bypass).</li><li>Wrote technical reports with CVSS scoring, risk ranking and remediation validation.</li></ul></div>
+<div class="card"><h3>Ethical Hacking Intern</h3><div class="meta">Techbyheart · Jan 2025</div><div class="hint">▸ details</div>
+<ul><li>Service scanning and configuration audits (SSH, FTP, HTTP) in sandboxed labs.</li><li>Python PoC scripts to demonstrate impact and validate bugs.</li></ul></div>
+</div></section>
+
+<section id="skills" class="rv">
+<h2>Skills</h2><p class="sub">Filter by area.</p>
+<div class="chips" id="sk"></div><div class="tags" id="tags"></div>
+</section>
+
+<section id="lab" class="rv">
+<h2>EDR attack lab</h2><p class="sub">A simulation of my AI-assisted EDR: agent detects, an LLM triages, containment fires. Pick a scenario.</p>
+<div class="chips"><button onclick="run('ssh')">SSH brute force</button><button onclick="run('ransom')">Ransomware behaviour</button><button onclick="run('ps')">Suspicious PowerShell</button><button onclick="run('reset')">Reset</button></div>
+<div class="lab"><div id="logs" class="mono"><div class="l s">[*] EDR agent active and listening.</div></div>
+<div class="card"><div class="ind"><span>Agent</span><span class="pill a" id="s1">Listening</span></div><div class="ind"><span>AI triage</span><span class="pill" id="s2">Idle</span></div><div class="ind"><span>Response</span><span class="pill" id="s3">None</span></div><div style="margin-top:12px;font-size:14px;color:var(--mu)">Threat score<div class="meter"><i id="mt"></i></div></div></div></div>
+</section>
+
+<section id="work" class="rv">
+<h2>Projects &amp; research</h2><p class="sub">Public work only. Disclosed findings stay confidential unless the program allows otherwise.</p>
+<div class="grid">
+<div class="card"><h3>AI-Powered EDR System</h3><p>Python endpoint agent feeding Elastic and Wazuh, with Ollama LLM alert triage and automated containment (process kill, route isolation). Cut alert overhead by about 40%.</p><div class="tags"><span class="tag">Python</span><span class="tag">Wazuh</span><span class="tag">Elastic</span><span class="tag">Ollama</span></div></div>
+<div class="card"><h3>ESP32 Signal Tracking</h3><p>RSSI-based localisation with custom firmware and Python tooling that visualises probe-frame data, around 95% precision.</p><div class="tags"><span class="tag">ESP32</span><span class="tag">Python</span></div></div>
+<div class="card"><h3>RCE disclosure, CVE-2026-48908</h3><p>Responsibly disclosed to IBS Software with a safe PoC and risk report. Validated, contained, and listed in their Security Hall of Fame.</p><a href="https://www.ibsplc.com/security/security-hall-of-fame" target="_blank" rel="noopener">Hall of Fame →</a></div>
+<div class="card"><h3>Cloud &amp; CMS findings</h3><p>Google Cloud API key exposure and Ghost CMS misconfigurations found during internal reviews. Fixed and hardened with the engineering team.</p></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>Disclosure philosophy</h3><p>Security research should strengthen products through responsible disclosure, clear communication, reproducible evidence and collaborative remediation. Duplicates happen, and the process is still worth it.</p></div>
+</section>
+
+<section class="rv"><h2>Certifications &amp; education</h2><p class="sub"></p>
+<div class="grid"><div class="card"><h3>Certifications</h3><p>CompTIA Security+<br>Cisco Ethical Hacker<br>Offenso Certified Ethical Hacker<br>Google Cybersecurity Certificate</p></div>
+<div class="card"><h3>B.Tech, Computer Science (Cybersecurity)</h3><p>Ilahia College of Engineering, KTU · 2022 – 2026<br>TryHackMe Advent of Cyber, 24 days of SOC and threat-intel challenges. Led 15+ student coordinators for tech fests and workshops.</p></div></div></section>
+
+<section id="contact" class="rv"><h2>Contact</h2><p class="sub">Open to AppSec, product security and DevSecOps roles.</p>
+<div class="row"><button class="on" onclick="location.href='mailto:midhlajsidhick1@gmail.com'">Email me</button><button onclick="window.open('https://linkedin.com/in/midhlaj-sidick007','_blank')">LinkedIn</button><button onclick="window.open('https://github.com/midhlajsidhic','_blank')">GitHub</button></div></section>
+</main>
+<footer class="mono">© 2026 Midhlaj Sidhick · Kochi, Kerala</footer>
+<script>
+const $=s=>document.querySelector(s);
+const roles=["Application Security Engineer","DevSecOps Engineer","Offensive Security Researcher","AWS & Linux Hardening"];
+let ri=0,ci=0,del=false;
+(function ty(){const w=roles[ri];ci+=del?-1:1;$("#typed").textContent=w.slice(0,ci);let t=del?35:70;if(!del&&ci===w.length){del=true;t=1400}else if(del&&ci===0){del=false;ri=(ri+1)%roles.length;t=300}setTimeout(ty,t)})();
+document.querySelectorAll("[data-n]").forEach(e=>{const n=+e.dataset.n,s=e.dataset.s||"";let k=0;const iv=setInterval(()=>{k++;e.textContent=Math.round(n*k/30)+s;if(k>=30)clearInterval(iv)},40)});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("v")}),{threshold:.08});
+document.querySelectorAll(".rv").forEach(e=>io.observe(e));
+$("#th").onclick=()=>{const r=document.documentElement;const dark=getComputedStyle(r).getPropertyValue("--bg").trim()==="#0b0f19";r.dataset.theme=dark?"light":"dark"};
+document.querySelectorAll(".tl .card").forEach(c=>c.onclick=()=>c.classList.toggle("open"));
+/* terminal */
+const out=$("#out"),inp=$("#cmd");const hist=[];let hp=0;
+const C={
+help:"Commands: about, skills, experience, projects, research, certs, contact, whoami, clear",
+about:"Midhlaj Sidhick. DevSecOps / AppSec engineer, Kochi. Finds and fixes vulnerabilities, hardens servers, ships deployments.",
+whoami:"midhlaj, uid=1337(security) groups=appsec,devsecops,linux,aws",
+skills:"AppSec: OWASP Top 10, API security, authN/authZ, business logic\nPentest: Burp Suite, Nmap, ffuf, httpx, subfinder, Amass, Nuclei\nInfra: Linux, Nginx, Apache, AWS (EC2, S3, IAM, VPC), Docker, hardening\nSIEM: Wazuh, ELK, Ollama\nCode: Python, JavaScript, Bash, Git",
+experience:"2Base Technologies, Associate DevSecOps Engineer (Sep 2026 - now)\nHashroot, Server Administrator (May - Aug 2026)\nTechmagi, Security Intern (Jun 2025)\nTechbyheart, Ethical Hacking Intern (Jan 2025)",
+projects:"1. AI-Powered EDR (Python, Wazuh, Elastic, Ollama)\n2. ESP32 Signal Tracking (ESP32, Python)\nTip: scroll to the EDR lab and run an attack.",
+research:"CVE-2026-48908: validated RCE, IBS Software Hall of Fame\nGoogle Cloud API key exposure and Ghost CMS misconfigurations found at Hashroot\nOther programs stay confidential until disclosed.",
+certs:"CompTIA Security+\nCisco Ethical Hacker\nOffenso Certified Ethical Hacker\nGoogle Cybersecurity Certificate",
+contact:"midhlajsidhick1@gmail.com\nlinkedin.com/in/midhlaj-sidick007\ngithub.com/midhlajsidhic",
+secret:"Flag{responsible_disclosure_wins} - thanks for poking around."
+};
+function say(t,c){const d=document.createElement("div");d.textContent=t;if(c)d.style.color=c;out.appendChild(d);out.scrollTop=out.scrollHeight}
+function exec(v){v=v.trim().toLowerCase();if(!v)return;say("$ "+v,"#7cc7ff");if(v==="clear"){out.innerHTML="";return}say(C[v]||"command not found: "+v+". Try help.",C[v]?null:"#ff6b6b")}
+inp.addEventListener("keydown",e=>{if(e.key==="Enter"){hist.push(inp.value);hp=hist.length;exec(inp.value);inp.value=""}else if(e.key==="ArrowUp"&&hp>0){inp.value=hist[--hp]||"";e.preventDefault()}else if(e.key==="ArrowDown"){inp.value=hist[++hp]||""}});
+["help","about","skills","experience","projects","research","certs","contact","clear"].forEach(k=>{const b=document.createElement("button");b.textContent=k;b.onclick=()=>exec(k);$("#chips").appendChild(b)});
+say("Welcome. Type help to begin.","#5dffa0");
+/* skills */
+const S={Application:["OWASP Top 10","API Security","AuthN/AuthZ Testing","Business Logic","Security Reporting","CVSS"],Pentest:["Burp Suite","Nmap","ffuf","httpx","subfinder","Amass","Nuclei","Wireshark"],Infrastructure:["Linux (Alma, Ubuntu, Kali)","Nginx","Apache","cPanel/WHM","AWS EC2/S3/IAM/VPC","Docker","Hardening"],Monitoring:["Wazuh","Elastic Stack","Ollama","Log Auditing"],Code:["Python","JavaScript","Bash","Git","REST APIs"]};
+function showSk(k){$("#tags").innerHTML="";(k==="All"?Object.values(S).flat():S[k]).forEach(x=>{const s=document.createElement("span");s.className="tag";s.textContent=x;$("#tags").appendChild(s)});document.querySelectorAll("#sk button").forEach(b=>b.classList.toggle("on",b.textContent===k))}
+["All",...Object.keys(S)].forEach(k=>{const b=document.createElement("button");b.textContent=k;b.onclick=()=>showSk(k);$("#sk").appendChild(b)});showSk("All");
+/* EDR lab */
+const SC={
+ssh:[["Agent: 42 failed SSH logins from 192.168.1.142 in 30s","w",35],["Analyzer: pattern matches credential brute force","w",50],["AI triage: classified HIGH, confidence 0.94","i",70],["Response: iptables block rule issued for 192.168.1.142","d",85],["Threat mitigated. Port 22 secured.","s",10]],
+ransom:[["Agent: mass file renames to .locked detected","d",60],["Analyzer: high entropy writes from PID 4912","d",80],["AI triage: classified CRITICAL, ransomware behaviour","i",95],["Response: killing PID 4912, isolating host network","d",100],["Host isolated, lateral spread prevented.","s",15]],
+ps:[["Agent: powershell -enc spawned from office process","w",45],["Analyzer: base64 payload decodes to download cradle","w",65],["AI triage: classified MEDIUM-HIGH, likely phishing payload","i",75],["Response: process terminated, hash sent to blocklist","d",80],["Payload blocked. Analyst ticket created.","s",20]]};
+let tm=[];
+function lg(t,c){const d=document.createElement("div");d.className="l "+c;d.textContent="["+new Date().toLocaleTimeString()+"] "+t;$("#logs").appendChild(d);$("#logs").scrollTop=1e5}
+function st(id,t,c){const e=$("#"+id);e.textContent=t;e.className="pill "+c}
+function run(k){tm.forEach(clearTimeout);tm=[];$("#logs").innerHTML="";$("#mt").style.width="0";if(k==="reset"){lg("EDR agent active and listening.","s");st("s1","Listening","a");st("s2","Idle","");st("s3","None","");return}
+st("s1","Alert","r");st("s2","Idle","");st("s3","None","");
+SC[k].forEach((s,i)=>tm.push(setTimeout(()=>{lg(s[0],s[1]);$("#mt").style.width=s[2]+"%";if(i===0)st("s1","Alert","r");if(i===2)st("s2","Triaging","y");if(i===3)st("s3","Containing","y");if(i===4){st("s1","Listening","a");st("s2","Done","a");st("s3","Contained","a")}},(i+1)*900)))}
+</script>
+</body>
+</html>
